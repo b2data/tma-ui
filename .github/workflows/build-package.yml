@@ -8,11 +8,11 @@ jobs:
   test: 
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 18
-      - run: npm install
+          node-version: 24
+      - run: yarn install --frozen-lockfile
       - run: npm run lint
       - run: npm run test
 
@@ -23,15 +23,16 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 24
           registry-url: https://npm.pkg.github.com/
       - name: Install packages
         run: |
           echo @b2data:registry=https://npm.pkg.github.com > .npmrc
           echo //npm.pkg.github.com/:_authToken=${{ secrets.REPO_SECRET }} >> .npmrc
-          npm install
+          yarn install --frozen-lockfile
       - name: Build packages
         run: npm run compile
       - name: Publish NPM Package
@@ -48,11 +49,11 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 18
-      - run: npm install
+          node-version: 24
+      - run: yarn install --frozen-lockfile
       - run: npm run storybook:prepare
       - uses: crazy-max/ghaction-github-pages@v3
         with:
@@ -67,7 +68,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Create tag
         run: |
           PACKAGE_VERSION=$(cat package.json| grep version | head -1 | awk -F: '{ print $2 }' | sed 's/[", ]//g')
